@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import axios from 'axios'
+import api from '../../config/axios'
 
 // Async thunk to fetch products with filters
 export const fetchProducts = createAsyncThunk(
@@ -19,7 +19,7 @@ export const fetchProducts = createAsyncThunk(
         if (filters.search) params.append('search', filters.search)
         if (filters.sort) params.append('sort', filters.sort)
 
-        const response = await axios.get(`/api/products?${params.toString()}`)
+        const response = await api.get(`/api/products?${params.toString()}`)
         return response.data
     }
 )
@@ -28,7 +28,7 @@ export const fetchProducts = createAsyncThunk(
 export const fetchProductById = createAsyncThunk(
     'products/fetchProductById',
     async (id) => {
-        const response = await axios.get(`/api/products/${id}`)
+        const response = await api.get(`/api/products/${id}`)
         return response.data
     }
 )

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import axios from 'axios'
+import api from '../../config/axios'
 import { FiUpload, FiX } from 'react-icons/fi'
 import Loader from '../../components/common/Loader'
 
@@ -35,7 +35,7 @@ const ProductForm = () => {
     const fetchProduct = async () => {
         try {
             setLoading(true)
-            const response = await axios.get(`/api/products/${id}`)
+            const response = await api.get(`/api/products/${id}`)
             const product = response.data
             setFormData({
                 name: product.name,
@@ -110,10 +110,9 @@ const ProductForm = () => {
             formDataToUpload.append('image', file)
 
             try {
-                const response = await axios.post('/api/upload', formDataToUpload, {
+                const response = await api.post('/api/upload', formDataToUpload, {
                     headers: {
                         'Content-Type': 'multipart/form-data',
-                        Authorization: `Bearer ${token}`
                     }
                 })
                 console.log(`Image ${i + 1} uploaded successfully:`, response.data.url)
@@ -174,15 +173,11 @@ const ProductForm = () => {
             console.log('Product data to submit:', productData)
 
             if (isEditMode) {
-                const response = await axios.put(`/api/products/${id}`, productData, {
-                    headers: { Authorization: `Bearer ${token}` }
-                })
+                const response = await api.put(`/api/products/${id}`, productData)
                 console.log('Update response:', response.data)
                 alert('Product updated successfully!')
             } else {
-                const response = await axios.post('/api/products', productData, {
-                    headers: { Authorization: `Bearer ${token}` }
-                })
+                const response = await api.post('/api/products', productData)
                 console.log('Create response:', response.data)
                 alert('Product created successfully!')
             }

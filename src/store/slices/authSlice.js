@@ -1,12 +1,12 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import axios from 'axios'
+import api from '../../config/axios'
 
 // Async thunk for user login
 export const login = createAsyncThunk(
     'auth/login',
     async (credentials, { rejectWithValue }) => {
         try {
-            const response = await axios.post('/api/auth/login', credentials)
+            const response = await api.post('/api/auth/login', credentials)
             localStorage.setItem('token', response.data.token)
             return response.data
         } catch (error) {
@@ -20,7 +20,7 @@ export const signup = createAsyncThunk(
     'auth/signup',
     async (userData, { rejectWithValue }) => {
         try {
-            const response = await axios.post('/api/auth/signup', userData)
+            const response = await api.post('/api/auth/signup', userData)
             // Don't save token or auto-login, just return success message
             return { message: 'Account created successfully! Please login to continue.', user: response.data.user }
         } catch (error) {
@@ -39,9 +39,7 @@ export const loadUser = createAsyncThunk(
                 return rejectWithValue('No token found')
             }
 
-            const response = await axios.get('/api/auth/me', {
-                headers: { Authorization: `Bearer ${token}` }
-            })
+            const response = await api.get('/api/auth/me')
             return response.data
         } catch (error) {
             localStorage.removeItem('token')

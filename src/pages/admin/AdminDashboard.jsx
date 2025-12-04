@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import axios from 'axios'
+import api from '../../config/axios'
 import { FiEdit2, FiTrash2, FiPlus } from 'react-icons/fi'
 import Loader from '../../components/common/Loader'
 
@@ -24,9 +24,7 @@ const AdminDashboard = () => {
     const fetchProducts = async () => {
         try {
             setLoading(true)
-            const response = await axios.get('/api/products', {
-                headers: { Authorization: `Bearer ${token}` }
-            })
+            const response = await api.get('/api/products')
 
             const productsData = response.data
             setProducts(productsData)
@@ -49,9 +47,7 @@ const AdminDashboard = () => {
         if (!confirm('Are you sure you want to delete this product?')) return
 
         try {
-            await axios.delete(`/api/products/${id}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            })
+            await api.delete(`/api/products/${id}`)
             alert('Product deleted successfully!')
             fetchProducts()
         } catch (err) {
